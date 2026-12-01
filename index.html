@@ -9,11 +9,6 @@
 <h1 style="font-size:22px">Returning to Work…</h1>
 <p id="msg">Finishing your Slack sign-in.</p>
 <script>
-// Slack only accepts an https redirect URL for a distributed app, and Work listens on
-// http://localhost. Slack sends the browser here, and this page passes the same query string on
-// to the Work app on this computer. It only ever forwards to localhost. The sign-in code is no
-// use to anyone else: exchanging it needs a secret that never leaves the Work app (PKCE).
-// Work puts its port at the start of the state value, as "<port>.<random>".
 var state = new URLSearchParams(location.search).get('state') || '';
 var m = /^(\d{4,5})\./.exec(state);
 var port = m ? Number(m[1]) : 0;
